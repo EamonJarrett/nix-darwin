@@ -6,13 +6,11 @@
   homebrew = {
     enable = true;
 
-    # On `darwin-rebuild switch`:
-    # - Install anything declared here but missing from brew
-    # - Do NOT uninstall things not declared here (yet) — we're migrating gradually
+    # On `darwin-rebuild switch`, converge Homebrew to the declared state:
+    # install missing packages and uninstall anything not declared here.
     onActivation = {
-      autoUpdate = false;   # don't run `brew update` on every rebuild
-      cleanup = "none";     # "none" = don't uninstall undeclared packages
-                            # change to "uninstall" once migration is complete
+      autoUpdate = false;        # don't run `brew update` on every rebuild
+      cleanup = "uninstall";     # remove undeclared formulae and casks
     };
 
     # Third-party taps (only those still serving brew formulae or casks)
@@ -32,14 +30,24 @@
     # GUI applications — all managed via brew cask
     casks = [
       "amethyst"
+      "bruno"
+      "cmux"
       "font-iosevka"
+      "font-iosevka-term-nerd-font"
       "ghostty"
+      "goland"
+      "jetbrains-toolbox"
       "jordanbaird-ice"
       "kitty"
       "maccy"
       "macdown"
+      "netbird-ui"
       "ollama-app"
+      "postman"
+      "proxyman"
       "slack"
+      "studio-3t"
+      "tableplus"
       "vscodium"
       "wave"
       "wezterm"
