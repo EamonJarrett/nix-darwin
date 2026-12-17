@@ -15,6 +15,7 @@ System configuration managed by nix-darwin with flakes.
     packages.nix      # CLI tools (nix-managed)
     homebrew.nix      # GUI apps (brew cask) + taps
     shell.nix         # Zsh config, shell init, direnv, env vars, PATH
+    hindsight.nix     # Local Hindsight container + OpenRouter provider
   pkgs/               # Custom derivations for packages not in nixpkgs
     skhd-zig.nix
     claude-history.nix
@@ -22,6 +23,24 @@ System configuration managed by nix-darwin with flakes.
 ```
 
 ## Common Operations
+
+### Test generations before switching
+
+```bash
+cd ~/.config/nix-darwin
+nix flake check
+```
+
+The checks build the complete generation for each host, verify expected commands and host-specific launch agents, run non-interactive CLI smoke tests, and syntax-check activation and shell scripts. They do not activate the generation, change Homebrew packages, create a system profile generation, or restart services.
+
+Build and test only one host:
+
+```bash
+nix build .#checks.aarch64-darwin.generation-eamon
+nix build .#checks.aarch64-darwin.generation-eamonjarrett-mann
+```
+
+Do not substitute `darwin-rebuild check` for these isolated checks: nix-darwin's `check` action executes activation scripts with `checkActivation=1`.
 
 ### Apply config changes
 
@@ -54,6 +73,29 @@ Edit `modules/homebrew.nix`, add to `casks`, rebuild.
 ### Add a custom package not in nixpkgs
 
 Create a derivation in `pkgs/<name>.nix`, add it to the overlay in `flake.nix`, reference it by name in `packages.nix`.
+
+### Hindsight (local container)
+
+`modules/hindsight.nix` runs the full Hindsight 1.2.1 image on the `eamon` host. The API listens on `127.0.0.1:8888`, the web UI on `127.0.0.1:9999`, and PostgreSQL data persists in the `hindsight-data` Docker volume. Embeddings and reranking run in the container; only LLM requests go to OpenRouter (`qwen/qwen3.5-9b`).
+
+Store the OpenRouter key outside the Nix store without putting it in shell history:
+
+```zsh
+mkdir -p ~/.config/hindsight
+read -s "OPENROUTER_API_KEY?OpenRouter API key: "; echo
+print -r -- "HINDSIGHT_API_LLM_API_KEY=${OPENROUTER_API_KEY}" > ~/.config/hindsight/openrouter.env
+chmod 600 ~/.config/hindsight/openrouter.env
+unset OPENROUTER_API_KEY
+```
+
+Then activate the configuration:
+
+```bash
+cd ~/.config/nix-darwin
+sudo darwin-rebuild switch --flake .#eamon
+```
+
+The launchd agent starts the container at login and retries failed starts every 30 seconds. Logs are in `~/Library/Logs/hindsight.log`. Update `~/.config/hindsight/openrouter.env` to rotate the key; restart the container afterward with `docker restart hindsight`.
 
 ### Update all packages
 
