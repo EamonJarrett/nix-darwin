@@ -36,6 +36,8 @@
     influxdb2-cli     # `influx` CLI for InfluxDB v2
     mongosh           # MongoDB shell; connects to any MongoDB-compatible NoSQL db
     tflint            # Terraform linter
+    gwscli            # Google Workspace CLI: Gmail/Calendar/Drive/Docs terminal client (custom derivation, pkgs/gwscli.nix)
+
     rustup            # iOS targets added at runtime: rustup target add aarch64-apple-ios{,-sim} x86_64-apple-ios
     cocoapods
     maestro           # mobile UI automation CLI (maestro.mobile.dev) — Layer 4 iOS regression flows

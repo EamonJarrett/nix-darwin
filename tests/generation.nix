@@ -24,6 +24,7 @@ let
     "go"
     "gopls"
     "graphify"
+    "gwscli"
     "hindsight"
     "jq"
     "maestro"
@@ -104,6 +105,7 @@ pkgs.runCommand "darwin-generation-${name}-test" {
   smoke "$generation/sw/bin/docker" --version
   smoke env PATH="/usr/bin:/bin" "$generation/sw/bin/colima" version
   smoke "$generation/sw/bin/graphify" --help
+  smoke "$generation/sw/bin/gwscli" version
   smoke "$generation/sw/bin/rtk" --version
 
   # Validate every generated launchd plist with macOS's native parser.

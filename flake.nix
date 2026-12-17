@@ -29,8 +29,10 @@
       gascity  = final.callPackage ./pkgs/gascity.nix { };
       dolt     = final.callPackage ./pkgs/dolt.nix { };
       graphify = final.callPackage ./pkgs/graphify.nix { };
+      gwscli   = final.callPackage ./pkgs/gwscli.nix { };
       hindsight = final.callPackage ./pkgs/hindsight.nix { };
       rtk      = final.callPackage ./pkgs/rtk.nix { };
+
 
       # Bun on its own fast-moving pin; nixpkgs-bun tip currently ships 1.4.2
       # (latest upstream). If upstream runs ahead again, re-add an overrideAttrs
