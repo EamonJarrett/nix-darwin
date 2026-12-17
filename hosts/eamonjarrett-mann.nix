@@ -16,6 +16,7 @@ in
     ../modules/caveman.nix
     ../modules/claude.nix
     ../modules/colima.nix
+    ../modules/netbird-renew.nix
   ];
 
   # Make userConfig available to every module in this host
