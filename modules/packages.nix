@@ -34,6 +34,8 @@
     granted           # `assume` CLI for AWS role assumption (common-fate)
     awscli2           # `aws` CLI
     influxdb2-cli     # `influx` CLI for InfluxDB v2
+    mongosh           # MongoDB shell; connects to any MongoDB-compatible NoSQL db
+    tflint            # Terraform linter
     rustup            # iOS targets added at runtime: rustup target add aarch64-apple-ios{,-sim} x86_64-apple-ios
     cocoapods
     maestro           # mobile UI automation CLI (maestro.mobile.dev) — Layer 4 iOS regression flows
@@ -75,6 +77,7 @@
     dolt              # required by gascity (>= 1.86.2)
     flock             # file locking; required by gascity
     graphify          # graphifyy: codebase → knowledge graph (Python/JS/Rust/C#/SQL only; other langs need tree-sitter-* grammars added to nixpkgs)
+    hindsight         # agent memory CLI; connects to HINDSIGHT_API_URL (default http://localhost:8888)
     rtk               # Rust Token Killer: shell command output compressor (Claude Code hook via `rtk init -g`)
   ] ++ lib.optionals userConfig.installXcode [
     xcodegen          # regenerates src-tauri/gen/apple/project.yml for Tauri iOS builds; requires Xcode
