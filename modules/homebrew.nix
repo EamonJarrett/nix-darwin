@@ -14,9 +14,13 @@
     };
 
     # Third-party taps (only those still serving brew formulae or casks)
+    # netbirdio/tap is untrusted under brew >= 7: run `brew trust netbirdio/tap`
+    # once per machine or nix-darwin's `brew install` will refuse its cask.
     taps = [
+      "netbirdio/tap"
       "oven-sh/bun"
     ];
+
 
     # All tap-only formulae migrated to nix (Phase 4) — none remaining
     # incus: client for colima's incus runtime; nixpkgs incus is Linux-only
@@ -41,7 +45,7 @@
       "kitty"
       "maccy"
       "macdown"
-      "netbird-ui"
+      "netbirdio/tap/netbird-ui" # fully-qualified: cask lives only in this tap, not core
       "ollama-app"
       "postman"
       "proxyman"

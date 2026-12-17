@@ -13,7 +13,11 @@ let
     set -u
 
     LOCK="/tmp/netbird-renew.lock"
-    NETBIRD="/opt/homebrew/bin/netbird"
+    # nix-managed CLI: resolve via PATH (agent PATH includes /run/current-system/sw/bin)
+    NETBIRD="$(command -v netbird)" || {
+      echo "$(date -u +%FT%TZ) netbird not found in PATH" >&2
+      exit 1
+    }
 
     # A previous run already opened a login tab and `netbird up` is still
     # parked waiting for the browser callback — don't stack more tabs.

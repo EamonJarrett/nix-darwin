@@ -49,6 +49,7 @@
     docker-buildx
 
     # Networking / misc
+    netbird           # WireGuard mesh client; drives netbird-renew launch agent (nixpkgs lags tap: 0.79 vs 0.85)
     inetutils         # telnet, ftp, etc.
     speedtest-cli
     magic-wormhole

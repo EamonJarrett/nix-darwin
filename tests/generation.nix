@@ -29,6 +29,7 @@ let
     "jq"
     "maestro"
     "mongosh"
+    "netbird"
     "node"
     "npm"
     "pod"
@@ -106,6 +107,7 @@ pkgs.runCommand "darwin-generation-${name}-test" {
   smoke env PATH="/usr/bin:/bin" "$generation/sw/bin/colima" version
   smoke "$generation/sw/bin/graphify" --help
   smoke "$generation/sw/bin/gwscli" version
+  smoke "$generation/sw/bin/netbird" version
   smoke "$generation/sw/bin/rtk" --version
 
   # Validate every generated launchd plist with macOS's native parser.
