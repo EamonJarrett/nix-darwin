@@ -19,6 +19,7 @@
   outputs = { self, nixpkgs, nixpkgs-bun, nix-darwin, caveman-src }:
   let
     system = "aarch64-darwin";
+    pkgs = nixpkgs.legacyPackages.${system};
     bunPkgs = import nixpkgs-bun { inherit system; config.allowUnfree = true; };
     # Overlay: custom derivations for packages not in nixpkgs
     customPackages = final: prev: {
@@ -28,6 +29,7 @@
       gascity  = final.callPackage ./pkgs/gascity.nix { };
       dolt     = final.callPackage ./pkgs/dolt.nix { };
       graphify = final.callPackage ./pkgs/graphify.nix { };
+      hindsight = final.callPackage ./pkgs/hindsight.nix { };
       rtk      = final.callPackage ./pkgs/rtk.nix { };
 
       # Bun on its own fast-moving pin; nixpkgs-bun tip currently ships 1.4.2
@@ -59,6 +61,19 @@
       # the eamon user; the other machine must invoke explicitly with
       # `darwin-rebuild switch --flake .#eamonjarrett-mann`.
       "Eamons-MacBook-Pro" = self.darwinConfigurations.eamon;
+    };
+
+    checks.${system} = {
+      generation-eamon = import ./tests/generation.nix {
+        inherit pkgs system;
+        name = "eamon";
+        configuration = self.darwinConfigurations.eamon;
+      };
+      generation-eamonjarrett-mann = import ./tests/generation.nix {
+        inherit pkgs system;
+        name = "eamonjarrett-mann";
+        configuration = self.darwinConfigurations.eamonjarrett-mann;
+      };
     };
   };
 }
